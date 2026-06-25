@@ -1,0 +1,55 @@
+import { Routes, Route } from 'react-router-dom'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
+
+import Home from './pages/Home'
+import HerJourney from './pages/HerJourney'
+// import Philosophy from './pages/Philosophy'
+// import ArtistStatement from './pages/ArtistStatement'
+// import PaperPipeMethod from './pages/PaperPipeMethod'
+import LoomSeries from './pages/LoomSeries'
+// import Inquiry from './pages/Inquiry'
+// import RelicDiaries from './pages/RelicDiaries'
+// import TimeAndMemory from './pages/TimeAndMemory'
+// import Licensing from './pages/Licensing'
+// import SectorPage from './pages/SectorPage'
+// import PlaceholderPage from './pages/PlaceholderPage'
+
+function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/her-journey" element={<HerJourney />} />
+          {/* <Route path="/philosophy" element={<Philosophy />} /> */}
+          {/* <Route path="/artist-statement" element={<ArtistStatement />} /> */}
+          {/* <Route path="/the-paper-pipe-method" element={<PaperPipeMethod />} /> */}
+          {/* <Route path="/weaving-process" element={<PlaceholderPage title="Weaving Process" />} /> */}
+          {/* <Route path="/sustainability" element={<PlaceholderPage title="Sustainability" />} /> */}
+          <Route path="/the-loom-series" element={<LoomSeries />} />
+          {/* <Route path="/bespoke" element={<PlaceholderPage title="Bespoke" />} /> */}
+          {/* <Route path="/inquiry" element={<Inquiry />} /> */}
+          {/* <Route path="/relic-diaries" element={<RelicDiaries />} /> */}
+          {/* <Route path="/time-and-memory" element={<TimeAndMemory />} /> */}
+          {/* <Route path="/paper-and-craft" element={<PlaceholderPage title="Paper & Craft" />} /> */}
+          {/* <Route path="/vintage-aesthetics" element={<PlaceholderPage title="Vintage Aesthetics" />} /> */}
+          {/* <Route path="/emotion-and-nostalgia" element={<PlaceholderPage title="Emotion & Nostalgia" />} /> */}
+          {/* <Route path="/car-and-architecture" element={<PlaceholderPage title="Car & Architecture" />} /> */}
+          {/* <Route path="/licensing" element={<Licensing />} /> */}
+          {/* <Route path="/travel-and-lifestyle" element={<SectorPage sectorKey="travel-and-lifestyle" />} /> */}
+          {/* <Route path="/advertising-and-branding" element={<SectorPage sectorKey="advertising-and-branding" />} /> */}
+          {/* <Route path="/home-decore" element={<SectorPage sectorKey="home-decore" />} /> */}
+          {/* <Route path="/art-and-craft-supplies" element={<SectorPage sectorKey="art-and-craft-supplies" />} /> */}
+          {/* <Route path="/stationery-supplies" element={<SectorPage sectorKey="stationery-supplies" />} /> */}
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  )
+}
+
+export default App
