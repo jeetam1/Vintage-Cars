@@ -5,7 +5,7 @@ export default function HerJourney() {
       <section
         className="journey-hero-banner"
         style={{
-          backgroundImage: 'url(https://img1.wsimg.com/isteam/ip/50760ed1-3642-4d94-a247-fc1fc9cb4599/345A3346.JPG)'
+          backgroundImage: 'url(/images/1.jpg)'
         }}
       >
         <div className="journey-hero-content">
@@ -29,12 +29,10 @@ export default function HerJourney() {
           </h2>
           <div className="journey-body-text">
             <p>
-              The only artist in the world known for creating <strong>weaved vintage cars entirely from hand-rolled paper pipes</strong>, she turns the fragile into the eternal.
-            </p>
-            <p>
+              The only artist in the world known for creating <strong>weaved vintage cars entirely from hand-rolled paper pipes</strong>,<br />she turns the fragile into the eternal.
+              <br />
               Her art isn't decoration — it's evidence that memory lives.
-            </p>
-            <p>
+              <br />
               She is also a <strong>diamond assorter and grader</strong>, and the mind behind <em>Relic Diaries</em>, where silence meets ink.
             </p>
           </div>
@@ -112,7 +110,7 @@ export default function HerJourney() {
               Beyond her hands, Shreya's mind speaks through ink.
             </p>
             <p>
-              She authors <em>Relic Diaries</em>, a poetic collection of reflections, processes, and artistic philosophy. These aren't just blogs — they're meditations.
+              She authors <strong>Relic Diaries</strong>, a poetic collection of reflections, processes, and artistic philosophy. These aren't just blogs — they're meditations.
             </p>
             <p>
               She writes not to explain her work — but to <strong>immortalize its soul</strong>.

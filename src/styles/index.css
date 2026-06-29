@@ -1577,15 +1577,15 @@ body.nav-open {
 
 .journey-hero-banner {
   position: relative;
-  min-height: 380px;
+  min-height: 260px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   background-size: cover;
-  background-position: 50% 50%;
+  background-position: 50% 35%;
   background-repeat: no-repeat;
-  padding: 60px 24px;
+  padding: 40px 24px;
   text-align: center;
   color: var(--color-white);
 }
@@ -1613,11 +1613,12 @@ body.nav-open {
 
 .journey-hero-quote {
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 1.5;
-  letter-spacing: 1px;
-  max-width: 700px;
+  letter-spacing: 1.5px;
+  max-width: 750px;
+  color: var(--color-white);
 }
 
 .journey-hero-divider {
@@ -1632,6 +1633,7 @@ body.nav-open {
   font-family: var(--font-body);
   font-size: 16px;
   letter-spacing: 0.5px;
+  color: var(--color-white);
 }
 
 .journey-section {
@@ -1647,7 +1649,8 @@ body.nav-open {
   font-size: 24px;
   color: var(--color-gold);
   letter-spacing: 1.5px;
-  text-transform: uppercase;
+  font-variant: small-caps;
+  text-transform: capitalize;
   margin-bottom: 24px;
   line-height: 1.3;
 }
@@ -1663,7 +1666,7 @@ body.nav-open {
 }
 
 .journey-title-normal {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 28px;
   color: var(--color-dark);
   letter-spacing: 1px;
@@ -1674,8 +1677,8 @@ body.nav-open {
 .journey-body-text {
   font-family: var(--font-body);
   font-size: 16px;
-  color: var(--color-text);
-  line-height: 1.85;
+  color: #5e5e5e;
+  line-height: 1;
   margin-bottom: 0;
   max-width: 760px;
   margin-left: auto;
@@ -1683,7 +1686,7 @@ body.nav-open {
 }
 
 .journey-body-text p {
-  margin-bottom: 1.5em;
+  margin-bottom: 1px;
 }
 
 .journey-body-text p:last-child {
@@ -1691,7 +1694,7 @@ body.nav-open {
 }
 
 .journey-body-text strong {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-dark);
 }
 
@@ -1702,3 +1705,105 @@ body.nav-open {
   line-height: 1.6;
   color: var(--color-text-light);
 }
+
+.journey-hero-quote-mark {
+  font-family: var(--font-heading);
+  font-size: 60px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.5);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ============================================
+   PAPER PIPE METHOD PAGE
+   ============================================ */
+.method-gallery-row {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.method-gallery-item {
+  flex: 1;
+  height: 380px;
+}
+
+.method-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .method-gallery-row {
+    flex-direction: column;
+  }
+  .method-gallery-item {
+    height: 280px;
+  }
+}
+
+.method-grid-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+.method-section-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  color: var(--color-dark);
+  letter-spacing: 1.5px;
+  font-variant: small-caps;
+  text-transform: capitalize;
+  margin-bottom: 16px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.method-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+  margin-bottom: 40px;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+@media (max-width: 992px) {
+  .method-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.method-grid-item {
+  text-align: left;
+}
+
+.method-grid-item h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-dark);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.method-grid-item p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text);
+  line-height: 1.65;
+}
+

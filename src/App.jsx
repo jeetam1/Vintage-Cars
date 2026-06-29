@@ -5,9 +5,9 @@ import ScrollToTop from './components/ScrollToTop'
 
 import Home from './pages/Home'
 import HerJourney from './pages/HerJourney'
-// import Philosophy from './pages/Philosophy'
-// import ArtistStatement from './pages/ArtistStatement'
-// import PaperPipeMethod from './pages/PaperPipeMethod'
+import Philosophy from './pages/Philosophy'
+import ArtistStatement from './pages/ArtistStatement'
+import PaperPipeMethod from './pages/PaperPipeMethod'
 import LoomSeries from './pages/LoomSeries'
 // import Inquiry from './pages/Inquiry'
 // import RelicDiaries from './pages/RelicDiaries'
@@ -25,9 +25,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/her-journey" element={<HerJourney />} />
-          {/* <Route path="/philosophy" element={<Philosophy />} /> */}
-          {/* <Route path="/artist-statement" element={<ArtistStatement />} /> */}
-          {/* <Route path="/the-paper-pipe-method" element={<PaperPipeMethod />} /> */}
+          <Route path="/philosophy" element={<Philosophy />} />
+          <Route path="/artist-statement" element={<ArtistStatement />} />
+          <Route path="/the-paper-pipe-method" element={<PaperPipeMethod />} />
           {/* <Route path="/weaving-process" element={<PlaceholderPage title="Weaving Process" />} /> */}
           {/* <Route path="/sustainability" element={<PlaceholderPage title="Sustainability" />} /> */}
           <Route path="/the-loom-series" element={<LoomSeries />} />

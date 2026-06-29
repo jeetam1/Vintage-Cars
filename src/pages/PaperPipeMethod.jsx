@@ -1,75 +1,130 @@
-import { PageBanner, ContentSection, Divider } from '../components/Layout'
-
-const steps = [
-  {
-    title: 'Paper Selection',
-    description:
-      'The process begins with choosing the right paper — evaluating grain direction, weight, and absorbency. Only paper with optimal characteristics is selected, ensuring each pipe will hold its shape through rolling, curing, and weaving.',
-    image: '/images/car-detail.jpg',
-  },
-  {
-    title: 'Rolling',
-    description:
-      'Each pipe is rolled diagonally over a fine wire or stick, creating a tight, uniform cylinder. The angle, pressure, and speed of the roll determine the pipe\'s diameter and strength. No two pipes are ever identical — each carries the fingerprint of its making.',
-    image: '/images/car-front.jpg',
-  },
-  {
-    title: 'Curing',
-    description:
-      'After rolling, the pipes are left to dry naturally. No heat, no force — just time. This slow curing process allows the paper fibres to settle and bond, giving the pipe its structural integrity. Rushing this step would compromise everything that follows.',
-    image: '/images/car-side-view.jpg',
-  },
-  {
-    title: 'Shaping',
-    description:
-      'Once cured, each pipe is sanded, trimmed, and formed to match the exact dimensions required for its role in the sculpture. Wheels, chassis, fenders, dashboards — every component begins as a shaped pipe.',
-    image: '/images/hero-car.jpg',
-  },
-  {
-    title: 'Weaving',
-    description:
-      'This is the heart of the method. Pipes are interwoven without glue, without joints — held together purely by tension and structure. The weave creates a surface that is both lightweight and remarkably strong, mimicking the body panels of the original vehicles.',
-    image: '/images/car-red-accent.jpg',
-  },
-  {
-    title: 'Finishing',
-    description:
-      'The completed sculpture receives an archival-grade eco-sealant coat, protecting it while preserving the natural texture of the paper. Finally, it is hand-painted in vintage hues — ivory, maroon, charcoal, and gold — chosen to evoke the era each car represents.',
-    image: '/images/car-grayscale.jpg',
-  },
-]
-
 export default function PaperPipeMethod() {
   return (
     <>
-      <PageBanner title="The Paper Pipe Method" gold />
-
-      <ContentSection>
-        <div className="content-block text-center">
-          <h2 className="section-title section-title--gold">Six Steps. One Vision.</h2>
-          <Divider />
-          <p className="body-text">
-            Every sculpture follows a six-step process that transforms flat sheets of paper
-            into three-dimensional vintage automobiles. There are no shortcuts, no machines,
-            no compromises.
-          </p>
+      {/* 1. Hero Quote Banner */}
+      <section
+        className="journey-hero-banner"
+        style={{
+          backgroundImage: 'url(/images/4.jpg)'
+        }}
+      >
+        <div className="journey-hero-content">
+          <span className="journey-hero-quote-mark">{'\u201C'}</span>
+          <h2 className="journey-hero-quote">
+            BEFORE IT BECOMES A RELIC, IT BEGINS AS A ROLL — SOFT, SILENT,
+            <br />
+            AND SHAPELESS.
+          </h2>
+          <div className="journey-hero-divider"></div>
+          <span className="journey-hero-name">Shreya Mahanot</span>
         </div>
-      </ContentSection>
+      </section>
 
-      <div className="process-steps">
-        {steps.map((step, idx) => (
-          <div className="process-step" key={idx}>
-            <div className="step-image">
-              <img src={step.image} alt={step.title} loading="lazy" />
-            </div>
-            <div className="step-content">
-              <div className="step-number">{step.title}</div>
-              <h3 className="step-title">{step.title}</h3>
-              <p className="body-text">{step.description}</p>
-            </div>
+      {/* 2. Main Page Content Container */}
+      <div className="journey-container" style={{ paddingBottom: '48px' }}>
+        {/* Section 1: Intro */}
+        <section className="journey-section" style={{ marginBottom: '0' }}>
+          <h2 className="journey-title-dark">
+            Where Silence Finds Structure
+          </h2>
+          <div className="journey-body-text">
+            <p>
+              At the heart of Shreya Mahanot’s sculptural work lies a revolutionary, self-invented technique: <strong>The Paper Pipe Method</strong>. Rooted in tradition but executed with radical care, this method transforms ordinary newspaper into <strong>sculptural paper pipes</strong>, which are then woven into vintage car forms.
+            </p>
+            <p>
+              Each pipe holds memory. Each weave holds time.
+            </p>
           </div>
-        ))}
+        </section>
       </div>
+
+      {/* 3. Flush Triple Image Row */}
+      <div className="method-gallery-row">
+        <div className="method-gallery-item">
+          <img
+            src="/images/5.jpg"
+            alt="Paper Pipe Method Front view"
+          />
+        </div>
+        <div className="method-gallery-item">
+          <img
+            src="/images/6.jpg"
+            alt="Paper Pipe Method Detail view"
+          />
+        </div>
+        <div className="method-gallery-item">
+          <img
+            src="/images/7.jpg"
+            alt="Paper Pipe Method Rear view"
+          />
+        </div>
+      </div>
+
+      {/* 4. Steps Grid Section */}
+      <div className="method-grid-container">
+        <h2 className="method-section-title">
+          WELCOME TO SHREYA MAHANOT’S ART GALLERY
+        </h2>
+        <div className="method-divider"></div>
+
+        <div className="method-grid">
+          <div className="method-grid-item">
+            <h3>Paper Selection</h3>
+            <p>
+              Only specific grades of newspaper are chosen — with optimal grain, flexibility, and absorbency.
+            </p>
+          </div>
+          <div className="method-grid-item">
+            <h3>Rolling</h3>
+            <p>
+              Each strip is rolled diagonally using a fine wire or stick to form seamless pipes. No pipe is identical.
+            </p>
+          </div>
+          <div className="method-grid-item">
+            <h3>Curing</h3>
+            <p>
+              The pipes are dried naturally — a slow, meditative process to gain strength and resilience.
+            </p>
+          </div>
+          <div className="method-grid-item">
+            <h3>Shaping</h3>
+            <p>
+              Pipes are bent, cut, sanded, and formed into structural car parts. Every curve is intentional.
+            </p>
+          </div>
+          <div className="method-grid-item">
+            <h3>Weaving</h3>
+            <p>
+              Components are not glued — they are interwoven with other pipes, creating <strong>jointless strength</strong>.
+            </p>
+          </div>
+          <div className="method-grid-item">
+            <h3>Finishing</h3>
+            <p>
+              Once assembled, the relic is coated with an archival-grade, eco-safe sealant and hand-painted in vintage hues like ivory, maroon, charcoal, or gold.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* 5. Closing Quote Banner */}
+      <section
+        className="journey-hero-banner"
+        style={{
+          backgroundImage: 'url(/images/8.jpg)'
+        }}
+      >
+        <div className="journey-hero-content">
+          <span className="journey-hero-quote-mark">{'\u201C'}</span>
+          <h2 className="journey-hero-quote">
+            MY PIPES ARE NOT DECORATION. THEY ARE THE BONES OF MEMORY,
+            <br />
+            BUILT WITH SILENCE AND SPUN WITH PATIENCE.
+          </h2>
+          <div className="journey-hero-divider"></div>
+          <span className="journey-hero-name">Shreya Mahanot</span>
+        </div>
+      </section>
     </>
   )
 }

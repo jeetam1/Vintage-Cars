@@ -1,64 +1,89 @@
-import { PageBanner, ContentSection, Divider } from '../components/Layout'
-
 export default function ArtistStatement() {
   return (
     <>
-      <PageBanner title="Artist Statement" gold />
-
-      <ContentSection>
-        <div className="content-block text-center">
-          <h2 className="section-title section-title--gold">
-            I Do Not Build to Decorate. I Build to Remember.
+      {/* 1. Hero Quote Banner */}
+      <section
+        className="journey-hero-banner"
+        style={{
+          backgroundImage: 'url(https://img1.wsimg.com/isteam/ip/50760ed1-3642-4d94-a247-fc1fc9cb4599/345A3394.JPG)'
+        }}
+      >
+        <div className="journey-hero-content">
+          <span className="journey-hero-quote-mark">{'\u201C'}</span>
+          <h2 className="journey-hero-quote">
+            I DO NOT BUILD TO DECORATE.
+            <br />
+            I BUILD TO REMEMBER.
           </h2>
-          <Divider />
-          <p className="body-text">
-            Every car I create is a memory preserved in paper. I do not seek perfection
-            in the way machines do. I seek honesty — the kind that comes from hands
-            that have touched, rolled, shaped, and woven every single pipe into place.
-          </p>
+          <div className="journey-hero-divider"></div>
+          <span className="journey-hero-name">Shreya Mahanot</span>
         </div>
-      </ContentSection>
+      </section>
 
-      <div className="two-col">
-        <div
-          className="col col-bg-image"
-          style={{
-            backgroundImage: 'url(/images/car-grayscale.jpg)',
-            backgroundPosition: '50% 50%',
-          }}
-        />
-        <div className="col col-text">
-          <div className="content-block">
-            <p className="body-text">
-              My sculptures are not about luxury. They are about time. About the hours
-              spent researching a 1908 Model T, the days spent rolling pipes to the right
-              diameter, the weeks spent weaving them into a body that breathes.
-            </p>
-            <p className="body-text">
-              I come from a background of diamond grading, where precision is everything.
-              That training taught me to see what others miss — the grain of the paper,
-              the tension of the weave, the balance of the form.
-            </p>
-            <p className="body-text">
-              When I sit down to build, I am not crafting an object. I am having a
-              conversation with the past. And paper is my language.
-            </p>
-          </div>
+      {/* 2. Main Page Content Container */}
+      <div className="journey-container">
+        <div className="journey-body-text">
+          <p>
+            My work is an act of preservation — not just of form, but of feeling. I am not a sculptor of machines; I am a custodian of memory. Every weaved vintage car I create is not an object, but a <strong>relational artifact</strong> — something that carries the stillness of time, the intimacy of hands, and the silence of forgotten stories.
+          </p>
+          <p>
+            I work with paper because it is <strong>humble, honest, and mortal</strong>.
+          </p>
+          <p>
+            I roll it into pipes because I believe that fragility, when aligned with intention, becomes strength.
+          </p>
+          <p>
+            I weave because I do not like to rush.
+          </p>
+          <p>
+            Because legacy should not be built in a hurry.
+          </p>
+          <p>
+            Each part I shape — bonnet, wheel, headlight, door — is handcrafted, not copied. No two parts are alike. No two relics are repeatable. And that's intentional.
+          </p>
+          <p>
+            In a world obsessed with mass production, I stand for the <strong>singular, the soulful, and the slow</strong>.
+          </p>
+          <p>
+            I do not use machines. I do not delegate the work.
+          </p>
+          <p>
+            Everything I offer has passed through my fingertips, my thoughts, and my silence.
+          </p>
+          <p>
+            My background as a <strong>diamond grader</strong> informs my discipline. It has taught me that light has its own language — that details, even the invisible ones, are what determine truth.
+          </p>
+          <p>
+            And truth, to me, is the only luxury worth preserving.
+          </p>
+          <p>
+            I document my inner landscape in <strong>Relic Diaries</strong>, where I translate process into poetry — not because I expect to be understood, but because I hope to be felt.
+          </p>
+          <p>
+            In the end, I create so that <strong>time has a body</strong>.
+          </p>
+          <p>
+            A body woven by hands, blessed by patience, and touched by memory.
+          </p>
         </div>
       </div>
 
-      <ContentSection gray>
-        <div className="content-block text-center">
-          <p className="body-text italic" style={{ fontSize: '20px' }}>
-            "Each car I build carries a century of memory, shaped by nothing more
-            than paper, patience, and reverence for what once was."
-          </p>
-          <Divider />
-          <p className="body-text" style={{ color: 'var(--color-gold)' }}>
-            — Shreya Mahanot
-          </p>
+      {/* 3. Closing Quote Banner */}
+      <section
+        className="journey-hero-banner"
+        style={{
+          backgroundImage: 'url(https://img1.wsimg.com/isteam/ip/50760ed1-3642-4d94-a247-fc1fc9cb4599/345A3397.JPG)'
+        }}
+      >
+        <div className="journey-hero-content">
+          <span className="journey-hero-quote-mark">{'\u201C'}</span>
+          <h2 className="journey-hero-quote">
+            I BUILD TO REMEMBER — AND TO HELP OTHERS REMEMBER, TOO.
+          </h2>
+          <div className="journey-hero-divider"></div>
+          <span className="journey-hero-name">Shreya Mahanot</span>
         </div>
-      </ContentSection>
+      </section>
     </>
   )
 }
