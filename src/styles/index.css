@@ -1426,14 +1426,14 @@ body.nav-open {
 /* Quote banner */
 .loom-quote-banner {
   position: relative;
-  min-height: 450px;
+  min-height: 250px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  padding: 80px 24px;
+  padding: 60px 24px;
   text-align: center;
 }
 
@@ -1522,7 +1522,7 @@ body.nav-open {
   .loom-split-reg { font-size: 16px; margin-bottom: 24px; }
   .loom-text-banner { padding: 60px 24px; }
   .loom-text-banner-title { font-size: 26px; }
-  .loom-quote-banner { min-height: 300px; }
+  .loom-quote-banner { min-height: 200px; }
   .loom-quote-title { font-size: 26px; }
 
   .header-logo-wrap { padding: 8px 24px 16px; }
@@ -1544,7 +1544,7 @@ body.nav-open {
   /* Loom Series responsive mobile */
   .loom-split-title { font-size: 26px; }
   .loom-text-banner-title { font-size: 22px; }
-  .loom-quote-banner { min-height: 220px; }
+  .loom-quote-banner { min-height: 160px; }
   .loom-quote-title { font-size: 20px; }
 
   .header-logo-text { font-size: 24px; }
@@ -1807,3 +1807,451 @@ body.nav-open {
   line-height: 1.65;
 }
 
+/* ============================================
+   BESPOKE PAGE
+   ============================================ */
+
+/* Hero */
+.bespoke-hero {
+  background-color: var(--color-white);
+  text-align: center;
+  padding: 60px 24px 40px;
+}
+
+.bespoke-hero-title {
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 400;
+  color: var(--color-gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Intro */
+.bespoke-intro {
+  background-color: var(--color-white);
+  padding: 40px 24px 80px;
+  text-align: center;
+}
+
+.bespoke-intro-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.bespoke-intro-heading {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--color-dark);
+  margin-bottom: 28px;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.bespoke-intro-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.bespoke-intro-text:last-child {
+  margin-bottom: 0;
+}
+
+/* The Process — Two Column */
+.bespoke-process {
+  background-color: var(--color-dark);
+}
+
+.bespoke-process-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.bespoke-process-col {
+  flex: 1 1 50%;
+  min-width: 300px;
+}
+
+.bespoke-process-col--text {
+  padding: 80px 10% 80px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--color-white);
+}
+
+.bespoke-process-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 400;
+  color: #1b1b1b;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.bespoke-process-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+  margin-bottom: 32px;
+}
+
+.bespoke-step {
+  margin-bottom: 28px;
+}
+
+.bespoke-step:last-child {
+  margin-bottom: 0;
+}
+
+.bespoke-step-title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 400;
+  color: #1b1b1b;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.bespoke-step-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
+  line-height: 1.75;
+  margin-bottom: 0;
+}
+
+/* Process image column */
+.bespoke-process-col--image {
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.bespoke-process-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* A Testament to Slow Art */
+.bespoke-testament {
+  background-color: var(--color-white);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.bespoke-testament-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.bespoke-testament-title {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--color-dark);
+  margin-bottom: 28px;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.bespoke-testament-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
+  line-height: 1.75;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.bespoke-testament-text:last-child {
+  margin-bottom: 0;
+}
+
+/* Bottom Banner */
+.bespoke-banner {
+  width: 100%;
+  min-height: 250px;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Bespoke Responsive */
+@media (max-width: 1024px) {
+  .bespoke-hero-title { font-size: 42px; }
+  .bespoke-process-col--text { padding: 48px 36px; }
+}
+
+@media (max-width: 768px) {
+  .bespoke-hero { padding: 48px 24px 32px; }
+  .bespoke-hero-title { font-size: 34px; letter-spacing: 2px; }
+  .bespoke-intro { padding: 16px 24px 60px; }
+  .bespoke-intro-heading { font-size: 20px; }
+
+  .bespoke-process-col {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+  .bespoke-process-col--text { padding: 48px 24px; }
+  .bespoke-process-col--image { min-height: 400px; }
+  .bespoke-process-title { font-size: 24px; }
+
+  .bespoke-testament { padding: 60px 24px; }
+  .bespoke-testament-title { font-size: 24px; }
+  .bespoke-banner { min-height: 200px; }
+}
+
+@media (max-width: 450px) {
+  .bespoke-hero-title { font-size: 28px; letter-spacing: 1px; }
+  .bespoke-intro-heading { font-size: 18px; }
+  .bespoke-process-col--image { min-height: 300px; }
+  .bespoke-testament-title { font-size: 20px; }
+  .bespoke-banner { min-height: 160px; }
+}
+
+/* ============================================
+   INQUIRY PAGE
+   ============================================ */
+.inquiry-hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.inquiry-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.inquiry-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inquiry-hero-title {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 400;
+  color: var(--color-white);
+  letter-spacing: 2px;
+  text-shadow: 0px 2px 20px rgba(0, 0, 0, 0.2);
+  margin-bottom: 40px;
+  line-height: 1.2;
+}
+
+.inquiry-card {
+  background-color: var(--color-white);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inquiry-card-heading {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 16px;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+
+.inquiry-card-subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
+  font-style: italic;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* Inquiry Responsive */
+@media (max-width: 768px) {
+  .inquiry-hero { min-height: 400px; padding: 60px 24px; }
+  .inquiry-hero-title { font-size: 32px; }
+  .inquiry-card { padding: 36px 24px; }
+  .inquiry-card-heading { font-size: 18px; }
+}
+
+@media (max-width: 450px) {
+  .inquiry-hero { min-height: 350px; }
+  .inquiry-hero-title { font-size: 26px; }
+  .inquiry-card-heading { font-size: 16px; }
+  .inquiry-card-subtitle { font-size: 14px; }
+}
+
+/* Inquiry Card Slider */
+.inquiry-card-slider {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* CTA content (default visible) */
+.inquiry-card-cta {
+  position: relative;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inquiry-card-cta.hidden-left {
+  transform: translateX(-120%);
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Form content (slides in from left) */
+.inquiry-card-form {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.inquiry-card-form.active {
+  position: relative;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.inquiry-card-close {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: color var(--transition);
+}
+
+.inquiry-card-close:hover {
+  color: var(--color-dark);
+}
+
+.inquiry-card-form-title {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-dark);
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.3;
+}
+
+.inquiry-form-group {
+  margin-bottom: 12px;
+}
+
+.inquiry-form-input,
+.inquiry-form-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-dark);
+  background-color: var(--color-white);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.inquiry-form-input:focus,
+.inquiry-form-textarea:focus {
+  border-bottom-color: var(--color-gold);
+}
+
+.inquiry-form-input::placeholder,
+.inquiry-form-textarea::placeholder {
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.inquiry-form-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.inquiry-panel-privacy {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-text-light);
+  text-align: center;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+.inquiry-panel-privacy a {
+  color: var(--color-gold);
+  text-decoration: none;
+}
+
+.inquiry-panel-privacy a:hover {
+  color: var(--color-gold-hover);
+}
+
+.inquiry-panel-submit {
+  text-align: center;
+  margin-top: 4px;
+}
+
+.inquiry-panel-success {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.inquiry-panel-success p {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--color-gold);
+  font-style: italic;
+}

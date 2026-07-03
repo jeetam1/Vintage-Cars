@@ -9,7 +9,7 @@ export default function LoomSeries() {
           <div className="loom-col">
             <div className="loom-split-image-container">
               <img
-                src="https://img1.wsimg.com/isteam/ip/50760ed1-3642-4d94-a247-fc1fc9cb4599/345A3412.JPG"
+                src="/images/12.jpg"
                 alt="Loom I (White) vintage car model"
                 className="loom-split-image"
               />
@@ -53,7 +53,7 @@ export default function LoomSeries() {
           <div className="loom-col">
             <div className="loom-split-image-container">
               <img
-                src="https://img1.wsimg.com/isteam/ip/50760ed1-3642-4d94-a247-fc1fc9cb4599/345A3373.JPG"
+                src="/images/13.jpg"
                 alt="Loom I (Red) vintage car model"
                 className="loom-split-image"
               />
@@ -79,7 +79,7 @@ export default function LoomSeries() {
       <section
         className="loom-quote-banner"
         style={{
-          backgroundImage: 'url(https://img1.wsimg.com/isteam/ip/50760ed1-3642-4d94-a247-fc1fc9cb4599/345A3346.JPG)',
+          backgroundImage: 'url(/images/16.jpg)',
           backgroundPosition: '50% 50%'
         }}
       >

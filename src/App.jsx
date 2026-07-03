@@ -9,7 +9,8 @@ import Philosophy from './pages/Philosophy'
 import ArtistStatement from './pages/ArtistStatement'
 import PaperPipeMethod from './pages/PaperPipeMethod'
 import LoomSeries from './pages/LoomSeries'
-// import Inquiry from './pages/Inquiry'
+import Bespoke from './pages/Bespoke'
+import Inquiry from './pages/Inquiry'
 // import RelicDiaries from './pages/RelicDiaries'
 // import TimeAndMemory from './pages/TimeAndMemory'
 // import Licensing from './pages/Licensing'
@@ -31,8 +32,8 @@ function App() {
           {/* <Route path="/weaving-process" element={<PlaceholderPage title="Weaving Process" />} /> */}
           {/* <Route path="/sustainability" element={<PlaceholderPage title="Sustainability" />} /> */}
           <Route path="/the-loom-series" element={<LoomSeries />} />
-          {/* <Route path="/bespoke" element={<PlaceholderPage title="Bespoke" />} /> */}
-          {/* <Route path="/inquiry" element={<Inquiry />} /> */}
+          <Route path="/bespoke" element={<Bespoke />} />
+          <Route path="/inquiry" element={<Inquiry />} />
           {/* <Route path="/relic-diaries" element={<RelicDiaries />} /> */}
           {/* <Route path="/time-and-memory" element={<TimeAndMemory />} /> */}
           {/* <Route path="/paper-and-craft" element={<PlaceholderPage title="Paper & Craft" />} /> */}

@@ -137,7 +137,7 @@ export default function Philosophy() {
       <section
         className="journey-hero-banner"
         style={{
-          backgroundImage: 'url(https://img1.wsimg.com/isteam/ip/50760ed1-3642-4d94-a247-fc1fc9cb4599/345A3311.JPG)'
+          backgroundImage: 'url(/images/3.jpg)'
         }}
       >
         <div className="journey-hero-content">
