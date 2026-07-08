@@ -19,7 +19,7 @@ export default function LoomSeries() {
             <h6 className="loom-split-subtitle">White</h6>
             <h1 className="loom-split-title">Loom I</h1>
             <h2 className="loom-split-reg">IP Design Registration No. – 389049-001</h2>
-            <Link to="/inquiry" className="loom-btn-link">
+            <Link to="/loom-i-white" className="loom-btn-link">
               Find out more
             </Link>
           </div>
@@ -33,7 +33,7 @@ export default function LoomSeries() {
           <p className="loom-text-banner-text">
             Crafted from paper pipes, this vintage car model embodies timeless grace, intricate craftsmanship, and sustainable luxury. Every detail reflects refined design—where simplicity meets sophistication. A tribute to artistry, heritage, and the silent strength of handcrafted elegance.
           </p>
-          <Link to="/inquiry" className="loom-btn-link">
+          <Link to="/loom-i-white" className="loom-btn-link">
             Find out more
           </Link>
         </div>
@@ -46,7 +46,7 @@ export default function LoomSeries() {
             <h6 className="loom-split-subtitle">Red</h6>
             <h1 className="loom-split-title">Loom I</h1>
             <h2 className="loom-split-reg">IP Design Registration No. – 389049-001</h2>
-            <Link to="/inquiry" className="loom-btn-link">
+            <Link to="/loom-i-red" className="loom-btn-link">
               Find out more
             </Link>
           </div>
@@ -69,7 +69,7 @@ export default function LoomSeries() {
           <p className="loom-text-banner-text">
             Where precision guides every curve and mastery defines every line. Each element is shaped with discipline, flowing with strength and clarity. A harmony of bold structure and refined motion—crafted with intention, built to express. This is craftsmanship in motion.
           </p>
-          <Link to="/inquiry" className="loom-btn-link">
+          <Link to="/loom-i-red" className="loom-btn-link">
             Find out more
           </Link>
         </div>

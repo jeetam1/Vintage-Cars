@@ -68,36 +68,39 @@ export default function Header() {
         <nav className="nav-wrapper">
           {/* Desktop Navigation */}
           <ul className="nav-menu">
-            {navItems.map((item, idx) => (
-              <li className="nav-item" key={idx}>
-                {item.children ? (
-                  <>
-                    <button className="nav-link" aria-expanded="false">
+            {navItems.map((item, idx) => {
+              const hasActiveChild = item.children && item.children.some(child => location.pathname === child.path);
+              return (
+                <li className="nav-item" key={idx}>
+                  {item.children ? (
+                    <>
+                      <button className={`nav-link${hasActiveChild ? ' active' : ''}`} aria-expanded="false">
+                        {item.label}
+                        <span className="nav-arrow"></span>
+                      </button>
+                      <div className="dropdown">
+                        {item.children.map((child, cidx) => (
+                          <Link
+                            key={cidx}
+                            to={child.path}
+                            className={`dropdown-item${location.pathname === child.path ? ' active' : ''}`}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <Link
+                      to={item.path}
+                      className={`nav-link${location.pathname === item.path ? ' active' : ''}`}
+                    >
                       {item.label}
-                      <span className="nav-arrow"></span>
-                    </button>
-                    <div className="dropdown">
-                      {item.children.map((child, cidx) => (
-                        <Link
-                          key={cidx}
-                          to={child.path}
-                          className={`dropdown-item${location.pathname === child.path ? ' active' : ''}`}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <Link
-                    to={item.path}
-                    className={`nav-link${location.pathname === item.path ? ' active' : ''}`}
-                  >
-                    {item.label}
-                  </Link>
-                )}
-              </li>
-            ))}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           {/* Hamburger Toggle */}
@@ -132,35 +135,47 @@ export default function Header() {
           ✕
         </button>
         <ul className="mobile-nav-list">
-          {navItems.map((item, idx) => (
-            <li
-              className={`mobile-nav-item${openDropdown === idx ? ' open' : ''}`}
-              key={idx}
-            >
-              {item.children ? (
-                <>
-                  <button
-                    className="mobile-nav-link"
-                    onClick={() => toggleMobileDropdown(idx)}
+          {navItems.map((item, idx) => {
+            const hasActiveChild = item.children && item.children.some(child => location.pathname === child.path);
+            return (
+              <li
+                className={`mobile-nav-item${openDropdown === idx ? ' open' : ''}`}
+                key={idx}
+              >
+                {item.children ? (
+                  <>
+                    <button
+                      className={`mobile-nav-link${hasActiveChild ? ' active' : ''}`}
+                      onClick={() => toggleMobileDropdown(idx)}
+                    >
+                      {item.label}
+                      <span className="mobile-arrow"></span>
+                    </button>
+                    <div className="mobile-dropdown">
+                      {item.children.map((child, cidx) => (
+                        <Link
+                          key={cidx}
+                          to={child.path}
+                          onClick={closeMobile}
+                          className={location.pathname === child.path ? 'active' : ''}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <Link
+                    className={`mobile-nav-link${location.pathname === item.path ? ' active' : ''}`}
+                    to={item.path}
+                    onClick={closeMobile}
                   >
                     {item.label}
-                    <span className="mobile-arrow"></span>
-                  </button>
-                  <div className="mobile-dropdown">
-                    {item.children.map((child, cidx) => (
-                      <Link key={cidx} to={child.path} onClick={closeMobile}>
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <Link className="mobile-nav-link" to={item.path} onClick={closeMobile}>
-                  {item.label}
-                </Link>
-              )}
-            </li>
-          ))}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </>
