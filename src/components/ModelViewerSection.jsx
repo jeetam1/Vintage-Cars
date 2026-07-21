@@ -1,23 +1,23 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 
 const modelsList = [
   {
     id: 'video1',
     name: 'video1',
     src: '/video1.glb',
-    size: '32.55 MB',
+    size: '6.48 MB',
   },
   {
     id: 'video2',
     name: 'video2',
     src: '/video2.glb',
-    size: '32.55 MB',
+    size: '6.48 MB',
   },
   {
     id: 'video3',
     name: 'video3',
     src: '/video3.glb',
-    size: '62.99 MB',
+    size: '22.32 MB',
   },
 ]
 
@@ -30,10 +30,44 @@ export default function ModelViewerSection({
   const [autoRotate, setAutoRotate] = useState(true)
   const [shadows, setShadows] = useState(true)
   const [bgColor, setBgColor] = useState('#0f0f0f')
+  const [loadingProgress, setLoadingProgress] = useState(0)
+  const [isLoading, setIsLoading] = useState(true)
 
   const viewerRef = useRef(null)
 
   const activeModel = modelsList.find((m) => m.id === activeModelId) || modelsList[0]
+
+  useEffect(() => {
+    setIsLoading(true)
+    setLoadingProgress(0)
+  }, [activeModelId])
+
+  useEffect(() => {
+    const viewer = viewerRef.current
+    if (!viewer) return
+
+    const handleProgress = (event) => {
+      const totalProgress = event.detail?.totalProgress ?? 0
+      const percent = Math.round(totalProgress * 100)
+      setLoadingProgress(percent)
+      if (percent >= 100) {
+        setTimeout(() => setIsLoading(false), 200)
+      }
+    }
+
+    const handleLoad = () => {
+      setLoadingProgress(100)
+      setTimeout(() => setIsLoading(false), 200)
+    }
+
+    viewer.addEventListener('progress', handleProgress)
+    viewer.addEventListener('load', handleLoad)
+
+    return () => {
+      viewer.removeEventListener('progress', handleProgress)
+      viewer.removeEventListener('load', handleLoad)
+    }
+  }, [activeModelId])
 
   const handleResetCamera = () => {
     if (viewerRef.current) {
@@ -111,8 +145,24 @@ export default function ModelViewerSection({
       <div className="sustainability-model-container">
         <div
           className="sustainability-model-wrapper"
-          style={{ background: bgColor }}
+          style={{ background: bgColor, position: 'relative' }}
         >
+          {isLoading && (
+            <div className="model-loading-overlay">
+              <div className="model-spinner-container">
+                <div className="model-spinner"></div>
+                <div className="model-loading-text">Loading 3D Sculpture...</div>
+                <div className="model-progress-bar-bg">
+                  <div
+                    className="model-progress-bar-fill"
+                    style={{ width: `${loadingProgress}%` }}
+                  ></div>
+                </div>
+                <div className="model-progress-percent">{loadingProgress}%</div>
+              </div>
+            </div>
+          )}
+
           <div className="model-info-overlay">
             <button
               className="model-reset-btn"
@@ -136,6 +186,7 @@ export default function ModelViewerSection({
             environment-image="neutral"
             tone-mapping="neutral"
             interaction-prompt="auto"
+            loading="eager"
             style={{
               width: '100%',
               height: '100%',
@@ -147,3 +198,4 @@ export default function ModelViewerSection({
     </section>
   )
 }
+
