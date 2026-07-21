@@ -8,11 +8,13 @@ import HerJourney from './pages/HerJourney'
 import Philosophy from './pages/Philosophy'
 import ArtistStatement from './pages/ArtistStatement'
 import PaperPipeMethod from './pages/PaperPipeMethod'
+import WeavingProcess from './pages/WeavingProcess'
 import LoomSeries from './pages/LoomSeries'
 import LoomIWhite from './pages/LoomIWhite'
 import LoomIRed from './pages/LoomIRed'
 import Bespoke from './pages/Bespoke'
 import Inquiry from './pages/Inquiry'
+import Sustainability from './pages/Sustainability'
 // import RelicDiaries from './pages/RelicDiaries'
 // import TimeAndMemory from './pages/TimeAndMemory'
 // import Licensing from './pages/Licensing'
@@ -31,8 +33,8 @@ function App() {
           <Route path="/philosophy" element={<Philosophy />} />
           <Route path="/artist-statement" element={<ArtistStatement />} />
           <Route path="/the-paper-pipe-method" element={<PaperPipeMethod />} />
-          {/* <Route path="/weaving-process" element={<PlaceholderPage title="Weaving Process" />} /> */}
-          {/* <Route path="/sustainability" element={<PlaceholderPage title="Sustainability" />} /> */}
+          <Route path="/weaving-process" element={<WeavingProcess />} />
+          <Route path="/sustainability" element={<Sustainability />} />
           <Route path="/the-loom-series" element={<LoomSeries />} />
           <Route path="/loom-i-white" element={<LoomIWhite />} />
           <Route path="/loom-i-red" element={<LoomIRed />} />
