@@ -1,11 +1,14 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FACES, LAST_SPREAD, faceSrc, isPicture, spreadOf } from '../data/relicDiaries'
-import { playSlide, playTurn, primeSound, restSound } from './flipSound'
+import { FACES, LAST_FACE, LAST_SPREAD, faceSrc, isPicture, spreadOf } from '../data/relicDiaries'
+import { playTurn, primeSound, restSound } from './flipSound'
 
-// A book of 17 leaves. Leaf L carries face 2L on its front and face 2L+1 on its back.
 // Leaves lie flat on the right (0°) until they are turned over the spine to the left (−180°).
-const LEAVES = Math.ceil(FACES.length / 2)
+// Two-page view: a book of 17 leaves; leaf L carries face 2L on its front and face 2L+1 on its back.
+// One-page view: a stack of 33 sheets, one page each; only the right side is shown, so the page
+// being read lifts away over its left edge and uncovers the next one, with nothing else in sight.
+const SPREAD_LEAVES = Math.ceil(FACES.length / 2)
+const SINGLE_SHEETS = LAST_FACE + 1
 const ease = p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2)
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -14,6 +17,8 @@ const NEAR = 1
 const isNear = (i, t) => i >= t - 1 - NEAR && i <= t + NEAR
 
 function Face({ face, side, near, onRead }) {
+  // The blank back of a sheet in one-page view; it is never seen face-on
+  if (face === null) return <div className={`rb-face rb-face--${side} rb-face--blank`} />
   const f = FACES[face]
   const picture = isPicture(face)
   return (
@@ -58,11 +63,16 @@ function EndPage() {
 
 /**
  * face   – the page being read (see FACES)
- * single – show one page at a time (phones); otherwise two pages lie open
+ * single – show one page at a time (phones); otherwise two pages lie open.
+ *          The page remounts the book when this changes, since the two views have different leaves.
  * onStep(dir), onGo(face), onRead(face) – navigation requests handled by the page
  */
 export default function RelicBook({ face, single, onStep, onGo, onRead }) {
-  const t = Math.min(spreadOf(face), LAST_SPREAD)
+  const LEAVES = single ? SINGLE_SHEETS : SPREAD_LEAVES
+  // How many leaves lie turned to the left
+  const t = single ? face : Math.min(spreadOf(face), LAST_SPREAD)
+  const frontOf = i => (single ? i : 2 * i)
+  const backOf = i => (single ? null : 2 * i + 1)
   const bookRef = useRef(null)
   const leafRefs = useRef([])
   const anim = useRef(null)
@@ -91,26 +101,54 @@ export default function RelicBook({ face, single, onStep, onGo, onRead }) {
       add.forEach(i => next.add(i))
       return next
     })
-  }, [t])
+  }, [t, LEAVES])
 
   // Draw every leaf at its current angle. Lifted leaves rise above flat ones; among flat leaves,
   // the lowest leaf is on top on the right side and the highest one on top on the left.
-  const paint = () => {
-    anim.current.forEach((s, i) => {
+  // Only what can be seen is drawn: turning leaves and the top resting leaf on each side (plus the
+  // one beneath it while the top one is lifted), and of each leaf only the side facing the reader.
+  // Keeping every page as a drawn layer needs hundreds of megabytes of graphics memory at phone
+  // sharpness; phones then drop parts of the top page and the pages beneath show through.
+  const paint = useCallback(() => {
+    const list = anim.current
+    const now = performance.now()
+    const turning = s => s.a !== s.to && now >= s.start
+    const show = list.map(turning)
+    const keep = (order, onSide) => {
+      for (const i of order) {
+        const s = list[i]
+        if (turning(s) || !onSide(s)) continue
+        show[i] = true
+        // A flat top page covers everything below it; a lifted one shows the page beneath
+        if (s.a === 0 || s.a === -180) return
+      }
+    }
+    const up = list.map((_, i) => i)
+    keep(up, s => s.a > -90)
+    // In one-page view the left side is out of sight; the sheet that comes back is still kept ready
+    keep(up.reverse(), s => s.a <= -90)
+
+    list.forEach((s, i) => {
       const el = leafRefs.current[i]
       if (!el) return
       const right = s.a > -90
       const lift = right ? -s.a : 180 + s.a
       const tie = right ? LEAVES - i : i
       const z = lift > 0.5 ? 100 + Math.round(lift * 4) * 20 + tie : tie
-      el.style.transform = `rotateY(${s.a.toFixed(2)}deg)`
+      const transform = `rotateY(${s.a.toFixed(2)}deg)`
+      if (el.style.transform !== transform) el.style.transform = transform
       el.style.zIndex = z
-      el.style.setProperty('--lift', Math.sin((lift * Math.PI) / 180).toFixed(3))
-      el.dataset.side = right ? 'right' : 'left'
+      const shade = Math.sin((lift * Math.PI) / 180).toFixed(3)
+      if (el.style.getPropertyValue('--lift') !== shade) el.style.setProperty('--lift', shade)
+      const [front, back] = el.children
+      const vf = show[i] && right ? 'visible' : 'hidden'
+      const vb = show[i] && !right ? 'visible' : 'hidden'
+      if (front.style.visibility !== vf) front.style.visibility = vf
+      if (back.style.visibility !== vb) back.style.visibility = vb
     })
-  }
+  }, [LEAVES])
 
-  const run = () => {
+  const run = useCallback(() => {
     cancelAnimationFrame(frame.current)
     const tick = now => {
       let busy = false
@@ -124,12 +162,12 @@ export default function RelicBook({ face, single, onStep, onGo, onRead }) {
       if (busy) frame.current = requestAnimationFrame(tick)
     }
     frame.current = requestAnimationFrame(tick)
-  }
+  }, [paint])
 
   // Aim every leaf at its resting angle for the open spread (plus a small lift under the mouse)
   useLayoutEffect(() => {
     const goal = anim.current.map((_, i) => (i < t ? -180 : 0))
-    if (!single && hover === 'next' && t < LAST_SPREAD) goal[t] = -9
+    if (!single && hover === 'next' && t < LEAVES - 1) goal[t] = -9
     if (!single && hover === 'prev' && t > 0) goal[t - 1] = -171
     if (peek && t === 0) goal[0] = -22
 
@@ -171,16 +209,7 @@ export default function RelicBook({ face, single, onStep, onGo, onRead }) {
       run()
       sounds.forEach(playTurn)
     }
-  }, [t, hover, peek, single])
-
-  // In one-page view, moving between the two sides of an open spread slides the book without
-  // turning a leaf; it gets a lighter sound of its own
-  const lastFace = useRef(face)
-  useEffect(() => {
-    const was = lastFace.current
-    lastFace.current = face
-    if (single && was !== face && Math.min(spreadOf(was), LAST_SPREAD) === t) playSlide()
-  }, [face, single, t])
+  }, [t, hover, peek, single, LEAVES, paint, run])
 
   // Sound may only start after a click, tap or key press, so wake the audio on the first one
   useEffect(() => {
@@ -214,15 +243,13 @@ export default function RelicBook({ face, single, onStep, onGo, onRead }) {
   }, [t])
 
   // In two-page view, a click on the right page turns forward and on the left page turns back.
-  // In one-page view, the left third of the page turns back and the rest turns forward.
+  // In one-page view (the page lies right of the spine), the left third turns back and the rest forward.
   const sideOf = clientX => {
     const r = bookRef.current.getBoundingClientRect()
     const spine = r.left + r.width / 2
     if (t === 0) return 1
     if (!single) return clientX >= spine ? 1 : -1
-    const page = r.width / 2
-    const pageLeft = t === 0 || face % 2 === 0 ? spine : spine - page
-    return clientX < pageLeft + page * 0.3 ? -1 : 1
+    return clientX < spine + (r.width / 2) * 0.3 ? -1 : 1
   }
 
   const onClick = e => {
@@ -255,9 +282,9 @@ export default function RelicBook({ face, single, onStep, onGo, onRead }) {
     }
   }
 
-  // The closed book sits centred on its cover; in one-page view the book slides to the page being read
-  const shift = single ? (face === 0 || face % 2 === 0 ? -25 : 25) : t === 0 ? -25 : 0
-  const leftCount = t
+  // The closed book, and the one-page view, sit centred on the right-hand page
+  const shift = single || t === 0 ? -25 : 0
+  const leftCount = single ? 0 : t
   const rightCount = LEAVES - t
 
   return (
@@ -283,10 +310,10 @@ export default function RelicBook({ face, single, onStep, onGo, onRead }) {
                 key={i}
                 ref={el => { leafRefs.current[i] = el }}
                 className={`rb-leaf${i === 0 ? ' rb-leaf--cover' : ''}`}
-                inert={!(i === t || i === t - 1)}
+                inert={single ? i !== t : !(i === t || i === t - 1)}
               >
-                <Face face={2 * i} side="front" near={show} onRead={onRead} />
-                {2 * i + 1 < FACES.length && <Face face={2 * i + 1} side="back" near={show} onRead={onRead} />}
+                <Face face={frontOf(i)} side="front" near={show} onRead={onRead} />
+                <Face face={backOf(i)} side="back" near={show} onRead={onRead} />
               </div>
             )
           })}

@@ -142,7 +142,7 @@ export default function RelicDiaries() {
       {/* 3. The book */}
       <section className="relic-room" ref={roomRef} aria-label="Relic Diaries, the book">
         <div className="relic-room-glow" aria-hidden="true" />
-        <RelicBook face={face} single={single} onStep={step} onGo={setFace} onRead={setReader} />
+        <RelicBook key={single ? 'one-page' : 'two-page'} face={face} single={single} onStep={step} onGo={setFace} onRead={setReader} />
 
         <div className="relic-controls">
           <div className="relic-nav">
