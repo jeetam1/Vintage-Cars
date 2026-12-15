@@ -105,18 +105,46 @@ export default function RelicBook({ face, single, onStep, onGo, onRead }) {
 
   // Draw every leaf at its current angle. Lifted leaves rise above flat ones; among flat leaves,
   // the lowest leaf is on top on the right side and the highest one on top on the left.
+  // Only what can be seen is drawn: turning leaves and the top resting leaf on each side (plus the
+  // one beneath it while the top one is lifted), and of each leaf only the side facing the reader.
+  // Keeping every page as a drawn layer needs hundreds of megabytes of graphics memory at phone
+  // sharpness; phones then drop parts of the top page and the pages beneath show through.
   const paint = useCallback(() => {
-    anim.current.forEach((s, i) => {
+    const list = anim.current
+    const now = performance.now()
+    const turning = s => s.a !== s.to && now >= s.start
+    const show = list.map(turning)
+    const keep = (order, onSide) => {
+      for (const i of order) {
+        const s = list[i]
+        if (turning(s) || !onSide(s)) continue
+        show[i] = true
+        // A flat top page covers everything below it; a lifted one shows the page beneath
+        if (s.a === 0 || s.a === -180) return
+      }
+    }
+    const up = list.map((_, i) => i)
+    keep(up, s => s.a > -90)
+    // In one-page view the left side is out of sight; the sheet that comes back is still kept ready
+    keep(up.reverse(), s => s.a <= -90)
+
+    list.forEach((s, i) => {
       const el = leafRefs.current[i]
       if (!el) return
       const right = s.a > -90
       const lift = right ? -s.a : 180 + s.a
       const tie = right ? LEAVES - i : i
       const z = lift > 0.5 ? 100 + Math.round(lift * 4) * 20 + tie : tie
-      el.style.transform = `rotateY(${s.a.toFixed(2)}deg)`
+      const transform = `rotateY(${s.a.toFixed(2)}deg)`
+      if (el.style.transform !== transform) el.style.transform = transform
       el.style.zIndex = z
-      el.style.setProperty('--lift', Math.sin((lift * Math.PI) / 180).toFixed(3))
-      el.dataset.side = right ? 'right' : 'left'
+      const shade = Math.sin((lift * Math.PI) / 180).toFixed(3)
+      if (el.style.getPropertyValue('--lift') !== shade) el.style.setProperty('--lift', shade)
+      const [front, back] = el.children
+      const vf = show[i] && right ? 'visible' : 'hidden'
+      const vb = show[i] && !right ? 'visible' : 'hidden'
+      if (front.style.visibility !== vf) front.style.visibility = vf
+      if (back.style.visibility !== vb) back.style.visibility = vb
     })
   }, [LEAVES])
 
