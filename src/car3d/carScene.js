@@ -120,6 +120,8 @@ function makeRoad() {
 
 export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, onTurning, onTouring }) {
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // phones and tablets: a lighter shadow map, so the drive keeps its full sharpness
+  const handheld = window.matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 768
   const canvas = document.createElement('canvas')
   canvas.tabIndex = 0
   canvas.setAttribute('role', 'img')
@@ -185,7 +187,7 @@ export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, on
   const sun = new THREE.DirectionalLight(0xffffff, 2)
   sun.position.set(-2.6, 4.2, 3)
   sun.castShadow = true
-  sun.shadow.mapSize.set(4096, 4096)
+  sun.shadow.mapSize.setScalar(handheld ? 2048 : 4096)
   Object.assign(sun.shadow.camera, { left: -2.1, right: 2.1, top: 1.5, bottom: -1.5, near: 2, far: 9 })
   sun.shadow.normalBias = 0.006
   sun.shadow.bias = -0.0004
@@ -283,7 +285,13 @@ export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, on
   let progress = 0
   let dead = false
   let onScreen = true
-  let maxRatio = Math.min(window.devicePixelRatio || 1, 2)
+  // Pixels drawn per screen point: all the screen has (up to 2) whenever the picture is still.
+  // While it moves, a device that can't keep up draws fewer, never under 1, and more again once it can.
+  const sharpest = Math.min(window.devicePixelRatio || 1, 2)
+  const coarsest = Math.min(sharpest, 1)
+  let ratio = sharpest
+  let moveRatio = sharpest
+  let held = false // a finger or the mouse is turning the car
   const spring = { angle: 0, speed: 0 }
   const abort = new AbortController()
   const wake = (n = 3) => {
@@ -469,7 +477,7 @@ export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, on
     if (!w || !h) return
     width = w
     height = h
-    renderer.setPixelRatio(maxRatio)
+    renderer.setPixelRatio(ratio)
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
@@ -481,6 +489,8 @@ export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, on
     if (phase === 'loading') place(aim(ROADSIDE))
     else if (drive) drive.from = aim(ROADSIDE)
     else if (view === 0 && !zoomed) place(whole)
+    // a new size wipes the canvas: draw again at once, or it shows black until the next frame
+    draw()
     wake()
   }
 
@@ -534,18 +544,21 @@ export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, on
     }
   }
 
-  // If this computer cannot keep up, draw fewer pixels instead of stuttering
+  function setRatio(r) {
+    if (r === ratio) return
+    ratio = r
+    renderer.setPixelRatio(r)
+  }
+
+  // If this device cannot keep up while things move, draw fewer pixels instead of stuttering
   const pace = { time: 0, frames: 0 }
   function watchPace(dt) {
-    if (phase === 'loading' || (!drive && !tween && !tour && !controls.autoRotate)) return
     pace.time += dt
     if (++pace.frames < 40) return
-    if (pace.time / pace.frames > 0.034 && maxRatio > 0.75) {
-      maxRatio = Math.max(0.75, maxRatio * 0.75)
-      renderer.setPixelRatio(maxRatio)
-      wake()
-    }
+    const each = pace.time / pace.frames
     pace.time = pace.frames = 0
+    if (each > 0.034 && moveRatio > coarsest) moveRatio = Math.max(coarsest, moveRatio * 0.8)
+    else if (each < 0.019 && moveRatio < sharpest) moveRatio = Math.min(sharpest, moveRatio / 0.8)
   }
 
   let last = 0
@@ -556,10 +569,20 @@ export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, on
     last = now
     if (!onScreen) return
     step(dt)
+    const moving = phase !== 'loading' && !!(drive || tween || tour || controls.autoRotate || held)
+    if (!moving) {
+      pace.time = pace.frames = 0
+      // at rest: back to every pixel the screen has
+      if (ratio !== sharpest) {
+        setRatio(sharpest)
+        wake(1)
+      }
+    }
     if (need <= 0) return
     need--
+    if (moving) setRatio(moveRatio)
     draw()
-    watchPace(dt)
+    if (moving) watchPace(dt)
   }
 
   /* ---- Zoom heads for the paper under the pointer and stops just in front of it ---- */
@@ -655,6 +678,8 @@ export function createCarScene(host, { onProgress, onPhase, onView, onZoomed, on
 
   controls.addEventListener('change', () => wake())
   controls.addEventListener('start', takeOver)
+  controls.addEventListener('start', () => (held = true))
+  controls.addEventListener('end', () => (held = false))
   canvas.addEventListener('wheel', onWheel, { capture: true, passive: true })
   canvas.addEventListener('pointerdown', onDown, true)
   canvas.addEventListener('keydown', onKey)

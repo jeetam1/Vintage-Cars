@@ -63,13 +63,13 @@ export function makeSky() {
     new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
-      depthTest: false,
       uniforms,
       vertexShader: /* glsl */ `
         varying vec3 vDir;
         void main() {
           vDir = position;
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+          gl_Position.z = gl_Position.w; // on the far plane: drawn only where nothing else covers it
         }`,
       fragmentShader: /* glsl */ `
         uniform vec3 zenith, mid, horizon, glow, orb, cloudLit, cloudShade, orbDir;
@@ -120,7 +120,8 @@ export function makeSky() {
         }`,
     }),
   )
-  mesh.renderOrder = -10
+  // drawn after everything solid, so the sky is only worked out for the pixels where it shows
+  mesh.renderOrder = 10
 
   function set(theme) {
     for (const key of ['zenith', 'mid', 'horizon', 'glow', 'orb', 'cloudLit', 'cloudShade']) {
