@@ -1,0 +1,288 @@
+/* ============================================
+   3D CAR PAGE
+   ============================================ */
+.car3d {
+  --car3d-ink: #fffaf2;
+  --car3d-top: rgba(30, 18, 32, 0.45);
+  --car3d-veil: rgba(44, 35, 37, 0.8);
+  --car3d-strip: #f4ecdd;
+  --car3d-strip-ink: #2c2325;
+  position: relative;
+  height: calc(100vh - 151px);
+  height: calc(100svh - 151px);
+  min-height: 520px;
+  overflow: hidden;
+  --car3d-shade: rgba(30, 18, 32, 0.5);
+  color: var(--car3d-ink);
+  background: linear-gradient(#5a3f5c, #b8777c 55%, #f0b78e);
+}
+
+.car3d--night {
+  --car3d-veil: rgba(52, 52, 82, 0.86);
+  --car3d-shade: rgba(2, 3, 10, 0.4);
+  --car3d-top: transparent;
+  background: linear-gradient(#04050d, #151936 55%, #2f3152);
+}
+
+.car3d--daylight {
+  --car3d-ink: #2c2325;
+  --car3d-veil: rgba(255, 255, 255, 0.86);
+  --car3d-shade: rgba(40, 60, 80, 0.2);
+  --car3d-top: rgba(255, 255, 255, 0.45);
+  background: linear-gradient(#4a82b8, #93bbd8 55%, #dde9ee);
+}
+
+.car3d-stage,
+.car3d-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A soft vignette draws the eye to the car, and darkens the top a little so the title reads */
+.car3d-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--car3d-top), transparent 24%),
+    radial-gradient(ellipse 80% 78% at 50% 54%, transparent 58%, var(--car3d-shade));
+}
+
+.car3d-stage canvas { cursor: grab; }
+.car3d-stage canvas:active { cursor: grabbing; }
+
+.car3d :focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+.car3d-stage canvas:focus-visible { outline-offset: -4px; }
+
+/* Title */
+.car3d-title {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  text-shadow: 0 1px 14px rgba(30, 18, 32, 0.45);
+}
+
+.car3d--daylight .car3d-title { text-shadow: 0 1px 14px rgba(255, 255, 255, 0.7); }
+
+.car3d.is-ready .car3d-title { opacity: 1; }
+.car3d.is-ready .car3d-title.is-away { opacity: 0; }
+
+.car3d-title h1 {
+  font-size: 32px;
+  letter-spacing: 1px;
+  color: inherit;
+}
+
+.car3d-title p {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Loading and errors */
+.car3d-message {
+  position: absolute;
+  text-shadow: 0 1px 10px rgba(30, 18, 32, 0.5);
+  left: 50%;
+  bottom: 15%;
+  width: min(360px, calc(100% - 48px));
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 18px;
+}
+
+.car3d-message span { display: block; }
+.car3d-message .car3d-tool { margin-top: 16px; }
+
+.car3d-bar {
+  height: 3px;
+  margin-top: 14px;
+  background: var(--car3d-veil);
+  overflow: hidden;
+}
+
+.car3d-bar div {
+  height: 100%;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.2s linear;
+}
+
+/* Controls: they come up once the car has stopped */
+.car3d-tools {
+  position: absolute;
+  top: 26px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.car3d.is-ready .car3d-tools { opacity: 1; }
+
+.car3d-tool {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 2px;
+  color: var(--car3d-ink);
+  background: var(--car3d-veil);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.car3d-tool:hover { background: color-mix(in srgb, var(--car3d-veil), var(--car3d-strip-ink) 35%); }
+.car3d--daylight .car3d-tool:hover { background: #fff; }
+
+.car3d-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+}
+
+/* the views are on screen during the tour: where they could run under the button, it sits above them */
+@media (max-width: 1100px) {
+  .car3d-skip--tour { bottom: 96px; }
+}
+
+.car3d-backgrounds {
+  display: flex;
+  border-radius: 2px;
+  background: var(--car3d-veil);
+}
+
+.car3d-swatch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+
+.car3d-swatch::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid rgba(255, 250, 242, 0.75);
+  box-shadow: 0 0 0 1px rgba(36, 29, 32, 0.35);
+}
+
+.car3d-swatch[aria-pressed='true']::before {
+  outline: 2px solid var(--car3d-ink);
+  outline-offset: 3px;
+}
+
+.car3d-swatch--dusk { --swatch: linear-gradient(#2c2442, #9a5f75 50%, #f0b78e); }
+.car3d-swatch--night { --swatch: radial-gradient(circle at 68% 30%, #f1f3ff 0 2.5px, transparent 3.5px), linear-gradient(#04050d, #2f3152); }
+.car3d-swatch--daylight { --swatch: linear-gradient(#4a82b8, #93bbd8 50%, #dde9ee); }
+
+/* The views sit on one long strip of paper, folded between each name */
+.car3d-views {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  opacity: 0;
+  transform: translate(-50%, 100px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  color: var(--car3d-strip-ink);
+  background: var(--car3d-strip);
+  box-shadow: 0 10px 26px rgba(30, 22, 24, 0.28);
+}
+
+.car3d.is-ready .car3d-views {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.car3d-views::-webkit-scrollbar { display: none; }
+
+.car3d-views button {
+  flex: none;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  color: inherit;
+  background: linear-gradient(90deg, rgba(90, 70, 50, 0.17), transparent 9px);
+  font-size: 17px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.car3d-views button:first-child { background-image: none; }
+.car3d-views button:hover { background-color: #e6d9bf; }
+
+.car3d-views button[aria-pressed='true'] {
+  color: #fffaf2;
+  background: #7a6128;
+}
+
+.car3d-views button:focus-visible { outline-offset: -4px; }
+
+@media (max-width: 1024px) {
+  .car3d {
+    height: calc(100vh - 139px);
+    height: calc(100svh - 139px);
+  }
+}
+
+@media (max-width: 768px) {
+  .car3d {
+    height: calc(100vh - 124px);
+    height: calc(100svh - 124px);
+    min-height: 460px;
+  }
+  .car3d-title { top: 18px; left: 18px; right: 18px; }
+  .car3d-title h1 { font-size: 24px; }
+  .car3d-title p { font-size: 16px; }
+  .car3d-views { bottom: 16px; }
+  .car3d-tools {
+    top: auto;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    gap: 6px;
+  }
+  .car3d-tool { padding: 0 12px; font-size: 15px; }
+  .car3d-skip { right: 16px; bottom: 16px; }
+  .car3d-skip--tour { bottom: 132px; }
+}
+
+/* Short screens, like a phone on its side: the 3D view fills the screen under the menu bar, which stays at the top */
+@media (max-height: 560px) {
+  .car3d {
+    height: calc(100vh - 64px);
+    height: calc(100svh - 64px);
+    min-height: 260px;
+  }
+  .car3d-title h1 { font-size: 22px; }
+  .car3d-title p { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car3d *,
+  .car3d.is-ready .car3d-views { transition: none; }
+}

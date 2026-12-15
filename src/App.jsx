@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -19,7 +20,11 @@ import Sustainability from './pages/Sustainability'
 // import TimeAndMemory from './pages/TimeAndMemory'
 // import Licensing from './pages/Licensing'
 // import SectorPage from './pages/SectorPage'
-// import PlaceholderPage from './pages/PlaceholderPage'
+import PlaceholderPage from './pages/PlaceholderPage'
+import NotFound from './pages/NotFound'
+
+// Loaded only when the page is opened, so the 3D code does not slow down the rest of the site
+const Car3D = lazy(() => import('./pages/Car3D'))
 
 function App() {
   return (
@@ -38,8 +43,19 @@ function App() {
           <Route path="/the-loom-series" element={<LoomSeries />} />
           <Route path="/loom-i-white" element={<LoomIWhite />} />
           <Route path="/loom-i-red" element={<LoomIRed />} />
+          <Route
+            path="/3d-car"
+            element={
+              <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+                <Car3D />
+              </Suspense>
+            }
+          />
           <Route path="/bespoke" element={<Bespoke />} />
           <Route path="/inquiry" element={<Inquiry />} />
+          {/* Linked from the menu and the footer: shown as coming soon until their pages are ready */}
+          <Route path="/relic-diaries" element={<PlaceholderPage title="Relic Diaries" />} />
+          <Route path="/licensing" element={<PlaceholderPage title="Licensing" />} />
           {/* <Route path="/relic-diaries" element={<RelicDiaries />} /> */}
           {/* <Route path="/time-and-memory" element={<TimeAndMemory />} /> */}
           {/* <Route path="/paper-and-craft" element={<PlaceholderPage title="Paper & Craft" />} /> */}
@@ -52,6 +68,7 @@ function App() {
           {/* <Route path="/home-decore" element={<SectorPage sectorKey="home-decore" />} /> */}
           {/* <Route path="/art-and-craft-supplies" element={<SectorPage sectorKey="art-and-craft-supplies" />} /> */}
           {/* <Route path="/stationery-supplies" element={<SectorPage sectorKey="stationery-supplies" />} /> */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

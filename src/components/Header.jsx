@@ -20,6 +20,7 @@ const navItems = [
     ],
   },
   { label: 'The Loom Series', path: '/the-loom-series' },
+  { label: '3D Car', path: '/3d-car' },
   {
     label: 'Bespoke',
     children: [

@@ -1,5 +1,3 @@
-import ModelViewerSection from '../components/ModelViewerSection'
-
 export default function Sustainability() {
   return (
     <>
@@ -39,11 +37,7 @@ export default function Sustainability() {
         </section>
       </div>
 
-      {/* 3. Interactive 3D Model Viewer Showcase & Testing */}
-      <ModelViewerSection />
-
-
-      {/* 4. Additional Content */}
+      {/* 3. Additional Content */}
       <div className="journey-container" style={{ paddingBottom: '48px' }}>
         <section className="journey-section">
           <h2 className="journey-title-dark">
@@ -60,7 +54,7 @@ export default function Sustainability() {
         </section>
       </div>
 
-      {/* 5. Closing Quote Banner */}
+      {/* 4. Closing Quote Banner */}
       <section
         className="journey-hero-banner"
         style={{

@@ -19,6 +19,13 @@ const modelsList = [
     src: '/video3.glb',
     size: '22.32 MB',
   },
+  {
+    id: 'video4',
+    name: 'video4 HD',
+    src: '/video1-hd.glb',
+    size: '21.58 MB',
+    minFieldOfView: '2deg', // sharp enough to zoom in much closer than the others
+  },
 ]
 
 export default function ModelViewerSection({
@@ -70,10 +77,15 @@ export default function ModelViewerSection({
   }, [activeModelId])
 
   const handleResetCamera = () => {
-    if (viewerRef.current) {
-      viewerRef.current.cameraOrbit = 'auto auto auto'
-      viewerRef.current.jumpToGoal?.()
-    }
+    const viewer = viewerRef.current
+    if (!viewer) return
+    // Clear first: the viewer ignores a value it already has, so a second reset would do nothing
+    viewer.cameraTarget = ''
+    viewer.cameraOrbit = ''
+    viewer.fieldOfView = ''
+    viewer.cameraTarget = 'auto auto auto'
+    viewer.cameraOrbit = 'auto auto auto'
+    viewer.fieldOfView = 'auto'
   }
 
   return (
@@ -179,6 +191,7 @@ export default function ModelViewerSection({
             alt={activeModel.name}
             auto-rotate={autoRotate ? '' : undefined}
             camera-controls
+            min-field-of-view={activeModel.minFieldOfView}
             touch-action="pan-y"
             shadow-intensity={shadows ? '1.5' : '0'}
             shadow-softness={shadows ? '0.3' : '0'}
