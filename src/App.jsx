@@ -16,7 +16,7 @@ import LoomIRed from './pages/LoomIRed'
 import Bespoke from './pages/Bespoke'
 import Inquiry from './pages/Inquiry'
 import Sustainability from './pages/Sustainability'
-// import RelicDiaries from './pages/RelicDiaries'
+import RelicDiaries from './pages/RelicDiaries'
 // import TimeAndMemory from './pages/TimeAndMemory'
 // import Licensing from './pages/Licensing'
 // import SectorPage from './pages/SectorPage'
@@ -53,10 +53,9 @@ function App() {
           />
           <Route path="/bespoke" element={<Bespoke />} />
           <Route path="/inquiry" element={<Inquiry />} />
-          {/* Linked from the menu and the footer: shown as coming soon until their pages are ready */}
-          <Route path="/relic-diaries" element={<PlaceholderPage title="Relic Diaries" />} />
+          <Route path="/relic-diaries" element={<RelicDiaries />} />
+          {/* Linked from the footer: shown as coming soon until its page is ready */}
           <Route path="/licensing" element={<PlaceholderPage title="Licensing" />} />
-          {/* <Route path="/relic-diaries" element={<RelicDiaries />} /> */}
           {/* <Route path="/time-and-memory" element={<TimeAndMemory />} /> */}
           {/* <Route path="/paper-and-craft" element={<PlaceholderPage title="Paper & Craft" />} /> */}
           {/* <Route path="/vintage-aesthetics" element={<PlaceholderPage title="Vintage Aesthetics" />} /> */}

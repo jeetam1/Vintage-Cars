@@ -1,0 +1,1179 @@
+/* ============================================
+   RELIC DIARIES PAGE
+   A dark reading room with a page-turning book, an index laid out like the
+   diary's own contents page, and a full-screen reader for the small print.
+   ============================================ */
+
+.relic-page {
+  --relic-gold: #c9a84c;
+  --relic-gold-soft: rgba(201, 168, 76, 0.5);
+  --relic-ink: #3b2a18;
+  --relic-cream: #efe3c8;
+  background: var(--color-white);
+}
+
+.relic-eyebrow {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 14px;
+}
+
+/* A thin gold rule with a diamond in the middle, as used throughout the diary */
+.relic-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 200px;
+  margin: 18px auto 28px;
+}
+
+.relic-rule::before,
+.relic-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold));
+}
+
+.relic-rule::after {
+  transform: scaleX(-1);
+}
+
+.relic-rule span {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--color-gold);
+  transform: rotate(45deg);
+}
+
+/* --- Opening and closing quotes --- */
+.relic-hero {
+  min-height: 320px;
+  background-position: 50% 40%;
+}
+
+.relic-hero .journey-hero-quote,
+.relic-outro .journey-hero-quote {
+  font-size: 26px;
+  line-height: 1.6;
+}
+
+.relic-outro {
+  min-height: 360px;
+  background-position: 50% 55%;
+}
+
+.relic-outro::before {
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.7));
+}
+
+.relic-outro-btn {
+  margin-top: 14px;
+}
+
+/* --- Introduction --- */
+.relic-intro {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+  text-align: center;
+}
+
+.relic-intro-title {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  line-height: 1.2;
+}
+
+.relic-intro p {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--color-text-light);
+  margin-bottom: 12px;
+}
+
+/* ============================================
+   THE READING ROOM
+   ============================================ */
+.relic-room {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 36px;
+  background:
+    radial-gradient(ellipse 55% 50% at 50% 40%, rgba(201, 150, 76, 0.2), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 115%, rgba(120, 70, 30, 0.28), transparent 70%),
+    linear-gradient(#140d08, #0b0705 55%, #070504);
+  border-top: 1px solid rgba(173, 139, 58, 0.55);
+  border-bottom: 1px solid rgba(173, 139, 58, 0.55);
+}
+
+/* A double gold frame, like the border on the diary's pages */
+.relic-room::before,
+.relic-room::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.relic-room::before {
+  inset: 14px;
+  border: 1px solid rgba(173, 139, 58, 0.3);
+}
+
+.relic-room::after {
+  inset: 20px;
+  border: 1px solid rgba(173, 139, 58, 0.14);
+}
+
+/* Lamplight above the book, breathing very slowly */
+.relic-room-glow {
+  position: absolute;
+  left: 50%;
+  top: -20%;
+  width: 90%;
+  height: 90%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255, 196, 120, 0.12), transparent);
+  pointer-events: none;
+  animation: relic-lamp 7s ease-in-out infinite;
+}
+
+@keyframes relic-lamp {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* --- The book --- */
+.rb-stage {
+  --page-h: min(max(300px, calc(100vh - 300px)), 760px, calc((100vw - 120px) / 2 * 1.2727));
+  --page-w: calc(var(--page-h) / 1.2727);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 40px;
+}
+
+@supports (height: 100svh) {
+  .rb-stage {
+    --page-h: min(max(300px, calc(100svh - 300px)), 760px, calc((100vw - 120px) / 2 * 1.2727));
+  }
+}
+
+/* Soft shadow where the book rests */
+.rb-stage::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: calc(var(--page-w) * 2.1);
+  height: 44px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
+  pointer-events: none;
+}
+
+.rb-stage--single {
+  --page-h: min(calc((100vw - 40px) * 1.2727), max(360px, calc(100vh - 250px)), 760px);
+  /* Only the page being read is shown; the facing page stays hidden beside it */
+  clip-path: inset(-12% calc((100% - var(--page-w)) / 2 - 1px));
+}
+
+@supports (height: 100svh) {
+  .rb-stage--single {
+    --page-h: min(calc((100vw - 40px) * 1.2727), max(360px, calc(100svh - 250px)), 760px);
+  }
+}
+
+.rb-book {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: calc(var(--page-w) * 2);
+  height: var(--page-h);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Drop shadows and the stacked page edges on each side of the open book */
+.rb-under {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  box-shadow: 0 34px 60px -14px rgba(0, 0, 0, 0.9), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.rb-under.is-on {
+  opacity: 1;
+}
+
+.rb-under--left {
+  left: 0;
+}
+
+.rb-under--right {
+  left: 50%;
+}
+
+.rb-under::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  background: repeating-linear-gradient(to right, #d9c8a5 0 1px, #9c8763 1px 2px);
+}
+
+.rb-under--right::after {
+  left: 100%;
+  width: calc(var(--right-n) * 0.45px + 1px);
+  border-radius: 0 2px 2px 0;
+}
+
+.rb-under--left::after {
+  right: 100%;
+  width: calc(var(--left-n) * 0.45px + 1px);
+  border-radius: 2px 0 0 2px;
+}
+
+.rb-leaves {
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--page-w) * 4.2);
+}
+
+.rb-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.rb-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0 3px 3px 0;
+}
+
+.rb-face--back {
+  transform: rotateY(180deg);
+  border-radius: 3px 0 0 3px;
+}
+
+.rb-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* The fold: pages darken toward the spine, and a little toward their outer edge */
+.rb-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.38),
+    rgba(0, 0, 0, 0.14) 2.5%,
+    rgba(0, 0, 0, 0) 8%,
+    rgba(0, 0, 0, 0) 95%,
+    rgba(0, 0, 0, 0.12)
+  );
+}
+
+.rb-face--back::before {
+  transform: scaleX(-1);
+}
+
+/* Light falls off as a page lifts; --lift is set while it turns */
+.rb-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: calc(var(--lift, 0) * 0.6);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+}
+
+.rb-face--back .rb-shade {
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.5));
+}
+
+/* The lens in a page's outer top corner opens it in the reader */
+.rb-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.7);
+  background: rgba(16, 11, 7, 0.75);
+  color: #ecd28a;
+  cursor: zoom-in;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.rb-face--back .rb-zoom {
+  right: auto;
+  left: 12px;
+}
+
+.rb-face:hover .rb-zoom,
+.rb-zoom:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.rb-zoom:hover {
+  background: var(--color-gold);
+  color: var(--color-white);
+}
+
+.rb-zoom svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+@media (hover: none) {
+  .rb-zoom {
+    display: none;
+  }
+}
+
+/* The closing page, in the style of the diary's dark pages */
+.rb-end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding: 7%;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(201, 150, 76, 0.18), transparent 65%),
+    linear-gradient(#22160c, #110b06);
+  cursor: default;
+}
+
+.rb-end-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8%;
+  text-align: center;
+  border: 1px solid rgba(201, 168, 76, 0.6);
+  outline: 1px solid rgba(201, 168, 76, 0.25);
+  outline-offset: -8px;
+}
+
+.rb-end-eyebrow {
+  font-family: var(--font-heading);
+  font-size: max(10px, calc(var(--page-w) * 0.024));
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--relic-gold);
+}
+
+.rb-end-title {
+  margin: 5% 0 0;
+  font-family: var(--font-heading);
+  font-size: max(18px, calc(var(--page-w) * 0.064));
+  font-weight: 400;
+  line-height: 1.25;
+  color: #f0dca6;
+}
+
+.rb-end-rule {
+  width: 30%;
+  height: 1px;
+  margin: 7% 0;
+  background: linear-gradient(to right, transparent, var(--relic-gold), transparent);
+}
+
+.rb-end-text {
+  font-family: var(--font-body);
+  font-size: max(13px, calc(var(--page-w) * 0.036));
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--relic-cream);
+}
+
+.rb-end-sign {
+  margin-top: 4%;
+  font-family: var(--font-heading);
+  font-size: max(10px, calc(var(--page-w) * 0.024));
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--relic-gold);
+}
+
+.rb-end-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 80%;
+  margin-top: 10%;
+}
+
+.rb-end-btn {
+  display: block;
+  padding: 0.95em 1em;
+  font-family: var(--font-heading);
+  font-size: max(10px, calc(var(--page-w) * 0.022));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ecd28a;
+  background: transparent;
+  border: 1px solid rgba(201, 168, 76, 0.6);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.rb-end-btn:hover,
+.rb-end-btn:focus-visible {
+  background: var(--color-gold);
+  color: var(--color-white);
+}
+
+.rb-back-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#1d130a, #0e0905);
+}
+
+.rb-back-cover span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(201, 168, 76, 0.6);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  color: var(--relic-gold);
+}
+
+/* --- Controls under the book --- */
+.relic-controls {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.relic-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.relic-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  background: rgba(255, 255, 255, 0.02);
+  color: #e0c47a;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.relic-arrow:hover:not(:disabled),
+.relic-arrow:focus-visible {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-white);
+}
+
+.relic-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.relic-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.relic-caption {
+  flex: 1;
+  min-width: 0;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.relic-caption-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  white-space: pre;
+}
+
+.relic-caption-title {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--relic-cream);
+  white-space: pre-wrap;
+}
+
+/* The scrubber: a gold thread with a diamond bead */
+.relic-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  width: min(100%, 520px);
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.relic-scrub::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--relic-gold) var(--fill), rgba(201, 168, 76, 0.22) var(--fill));
+}
+
+.relic-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5.5px;
+  background: #140d08;
+  border: 1px solid #ecd28a;
+  transform: rotate(45deg);
+}
+
+.relic-scrub::-moz-range-track {
+  height: 2px;
+  background: rgba(201, 168, 76, 0.22);
+}
+
+.relic-scrub::-moz-range-progress {
+  height: 2px;
+  background: var(--relic-gold);
+}
+
+.relic-scrub::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 0;
+  background: #140d08;
+  border: 1px solid #ecd28a;
+  transform: rotate(45deg);
+}
+
+.relic-scrub:focus-visible {
+  outline: 1px solid rgba(201, 168, 76, 0.6);
+  outline-offset: 4px;
+}
+
+.relic-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.relic-tool {
+  padding: 10px 22px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e0c47a;
+  background: transparent;
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.relic-tool:hover,
+.relic-tool:focus-visible {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-white);
+}
+
+.relic-tool--icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  padding: 0;
+}
+
+.relic-tool--icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.relic-tool--icon[aria-pressed='false'] {
+  color: rgba(224, 196, 122, 0.55);
+}
+
+.relic-hint {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+  color: rgba(239, 227, 200, 0.5);
+}
+
+/* ============================================
+   THE INDEX
+   ============================================ */
+.relic-index {
+  padding: 80px 24px;
+  background: radial-gradient(ellipse at 50% 0%, #fbf6ea, #f1e6cf 65%, #e8d9ba);
+}
+
+.relic-index-frame {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 48px 40px;
+  text-align: center;
+  border: 1px solid rgba(173, 139, 58, 0.55);
+  outline: 1px solid rgba(173, 139, 58, 0.3);
+  outline-offset: 6px;
+}
+
+.relic-index-title {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #2b1d10;
+  line-height: 1.2;
+}
+
+.relic-index-grid {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 290px) 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.relic-index-col--0 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.relic-index-col--1 {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.relic-index-heading {
+  margin-bottom: 8px;
+  padding-bottom: 12px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #8a6a2a;
+  border-bottom: 1px solid rgba(173, 139, 58, 0.45);
+}
+
+.relic-index ol {
+  list-style: none;
+}
+
+.relic-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 2px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--relic-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.relic-entry-dots {
+  flex: 1 1 16px;
+  min-width: 16px;
+  border-bottom: 1px dotted rgba(91, 64, 32, 0.45);
+  transform: translateY(-4px);
+  transition: border-color 0.2s ease;
+}
+
+.relic-entry-num {
+  flex: none;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: #8a6a2a;
+}
+
+.relic-entry:hover,
+.relic-entry:focus-visible {
+  color: var(--color-gold);
+}
+
+.relic-entry:hover .relic-entry-dots,
+.relic-entry:focus-visible .relic-entry-dots {
+  border-bottom-color: var(--color-gold);
+}
+
+.relic-entry:focus-visible {
+  outline: 1px solid rgba(173, 139, 58, 0.6);
+  outline-offset: 2px;
+}
+
+.relic-preview {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 96px;
+  margin: 0;
+  text-align: center;
+}
+
+.relic-preview button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: #1a120b;
+  border: 1px solid rgba(173, 139, 58, 0.6);
+  box-shadow: 0 22px 44px -16px rgba(60, 35, 10, 0.6);
+  cursor: zoom-in;
+}
+
+.relic-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1100 / 1400;
+  object-fit: cover;
+  animation: relic-fade 0.35s ease;
+}
+
+@keyframes relic-fade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+.relic-preview figcaption {
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--relic-ink);
+}
+
+.relic-preview figcaption span {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8a6a2a;
+}
+
+.relic-index-motto {
+  margin-top: 40px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: #8a6a2a;
+}
+
+/* ============================================
+   THE READER
+   ============================================ */
+.rr {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--relic-cream, #efe3c8);
+  background: rgba(8, 6, 4, 0.97);
+}
+
+.rr[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.rr::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.rr-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.rr-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rr-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #c9a84c;
+}
+
+.rr-name {
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rr-tools {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.rr-btn {
+  padding: 9px 16px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #e0c47a;
+  background: transparent;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.rr-btn:hover,
+.rr-btn:focus-visible {
+  background: #ad8b3a;
+  color: #fff;
+}
+
+.rr-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  padding: 0;
+}
+
+.rr-close svg,
+.rr-arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rr-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 16px 84px 44px;
+  overflow: hidden;
+  outline: none;
+  touch-action: pan-y pinch-zoom;
+}
+
+.rr-view img {
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rr-view.is-zoomed {
+  display: block;
+  padding: 0;
+  overflow: auto;
+  touch-action: auto;
+}
+
+.rr-view.is-zoomed img {
+  display: block;
+  width: max(1100px, 90%);
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+  cursor: zoom-out;
+}
+
+.rr-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.5);
+  background: rgba(16, 11, 7, 0.75);
+  color: #e0c47a;
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+}
+
+.rr-arrow:hover:not(:disabled),
+.rr-arrow:focus-visible {
+  background: #ad8b3a;
+  color: #fff;
+}
+
+.rr-arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.rr-arrow--prev {
+  left: 16px;
+}
+
+.rr-arrow--next {
+  right: 16px;
+}
+
+.rr-count {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(239, 227, 200, 0.6);
+  pointer-events: none;
+}
+
+/* ============================================
+   SMALLER SCREENS
+   ============================================ */
+@media (max-width: 899px) {
+  .relic-room {
+    padding: 44px 0 32px;
+  }
+
+  .relic-controls {
+    padding: 0 20px;
+  }
+
+  .relic-index-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .relic-index-col--0,
+  .relic-index-col--1 {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .relic-preview {
+    display: none;
+  }
+
+  .relic-entry {
+    padding: 10px 2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .relic-hero,
+  .relic-outro {
+    min-height: 260px;
+  }
+
+  .relic-hero .journey-hero-quote,
+  .relic-outro .journey-hero-quote {
+    font-size: 18px;
+  }
+
+  .relic-outro .journey-hero-quote br {
+    display: none;
+  }
+
+  .relic-intro .relic-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .relic-intro {
+    padding: 52px 20px 44px;
+  }
+
+  .relic-intro-title {
+    font-size: 32px;
+  }
+
+  .relic-intro p {
+    font-size: 16px;
+  }
+
+  .relic-room::before {
+    inset: 8px;
+  }
+
+  .relic-room::after {
+    inset: 12px;
+  }
+
+  .relic-nav {
+    gap: 12px;
+  }
+
+  .relic-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .relic-caption-title {
+    font-size: 16px;
+  }
+
+  .relic-tool {
+    padding: 10px 16px;
+  }
+
+  .relic-tool--icon {
+    padding: 0;
+  }
+
+  .relic-index {
+    padding: 48px 14px;
+  }
+
+  .relic-index-frame {
+    padding: 40px 18px 28px;
+  }
+
+  .relic-index-title {
+    font-size: 30px;
+  }
+
+  .rr-bar {
+    padding: 10px 12px;
+  }
+
+  .rr-name {
+    font-size: 16px;
+  }
+
+  .rr-btn {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .rr-view {
+    padding: 10px 10px 64px;
+  }
+
+  .rr-arrow {
+    top: auto;
+    bottom: 10px;
+    width: 42px;
+    height: 42px;
+    transform: none;
+  }
+
+  .rr-count {
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-book {
+    transition: none;
+  }
+
+  .relic-room-glow,
+  .relic-preview img {
+    animation: none;
+  }
+}
