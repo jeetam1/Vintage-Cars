@@ -183,8 +183,8 @@
 
 .rb-stage--single {
   --page-h: min(calc((100vw - 40px) * 1.2727), max(360px, calc(100vh - 250px)), 760px);
-  /* Only the page being read is shown; the facing page stays hidden beside it */
-  clip-path: inset(-12% calc((100% - var(--page-w)) / 2 - 1px));
+  /* Only the page being read is shown: a page turned away disappears over its left edge */
+  clip-path: inset(-12% calc((100% - var(--page-w)) / 2));
 }
 
 @supports (height: 100svh) {
@@ -469,6 +469,10 @@
 .rb-end-btn:focus-visible {
   background: var(--color-gold);
   color: var(--color-white);
+}
+
+.rb-face--blank {
+  background: linear-gradient(to left, #d9c6a3, #c9b48f);
 }
 
 .rb-back-cover {
